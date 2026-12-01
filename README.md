@@ -4,6 +4,8 @@
 
 A faithful word-processor + visual-marginalia workspace for product managers, engineers, and UX designers drafting feature narratives before committing to costly implementation.
 
+**Live Sample:** [https://afloresescarcega.github.io/idea-processor/](https://afloresescarcega.github.io/idea-processor/)
+
 ## Screenshots
 
 ### Faithful Narrative Canvas, Inline Voice Blobs & Premise Pushback
