@@ -4,6 +4,28 @@
 
 A faithful word-processor + visual-marginalia workspace for product managers, engineers, and UX designers drafting feature narratives before committing to costly implementation.
 
+## Screenshots
+
+### Faithful Narrative Canvas, Inline Voice Blobs & Premise Pushback
+Write freely in a calm editorial canvas while background lenses surface candid premise challenges, simulated *"What if…"* breakdowns, left-margin tension arcs, and clickable deepening questions—without ever rewriting your prose.
+
+![Idea Processor workspace overview](assets/screenshots/workspace-overview.png)
+
+### Non-Destructive Inline Phrase Popovers & Rough API Contracts
+Hover or click underlined phrases (`ProseMirror Decoration.inline`) to inspect risks, current frontend usage, or contract touchpoints right over the text—paired with rough HTTP/event/FE-state contracts and a tiered SVG data-flow sketch.
+
+![Inline phrase popover and rough API contracts](assets/screenshots/inline-popover-contracts.png)
+
+### Epic & Jira Ticket Breakdown with Dependency Flow
+Automatically slice the narrative into sequenced tickets with owner area badges (`FE`, `BE`, `Infra`, `UX`) and an interactive phase dependency flow.
+
+![Epic and ticket dependency flow](assets/screenshots/epic-dependency-flow.png)
+
+### Grounded Codebase & System Context Drawer
+Attach a lightweight snapshot of existing frontend hooks, components, backend APIs, and data models so both the zero-key local analyzer and BYO-LLM providers ground *"what is already there"* vs. *"what needs to change"*.
+
+![Codebase and System Context drawer](assets/screenshots/system-context-drawer.png)
+
 ## Philosophy
 
 - **Freeform narrative welcome:** Tell the story of what you want to build—including raw inline **Voice Blobs** at the cursor—without forcing everything into a rigid spec template upfront.

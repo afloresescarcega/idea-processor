@@ -95,22 +95,24 @@ export function generateLocalToolCalls(
   const hasBillingOrQuota = /\b(billing|seat|pricing|quota|cap|spend|upgrade|plan|stripe)\b/i.test(fullText);
   const hasCacheOrSync = /\b(cache|sync|real[- ]?time|websocket|polling|queue|async)\b/i.test(fullText);
 
-  const firstBodyBlock = blocks.find((b) => b.type !== 'heading') ?? blocks[0];
-  const lastBodyBlock = [...blocks].reverse().find((b) => b.type !== 'heading') ?? blocks[blocks.length - 1];
+  const bodyBlocks = blocks.filter((b) => b.type !== 'heading');
+  const searchBlocks = bodyBlocks.length > 0 ? bodyBlocks : blocks;
+  const firstBodyBlock = searchBlocks[0];
+  const lastBodyBlock = searchBlocks[searchBlocks.length - 1];
 
   const shortcutBlock =
-    findBlockMatching(blocks, /\b(guest_project_ids|filter.{0,35}frontend|client[- ]side|array on)\b/i) ??
+    findBlockMatching(searchBlocks, /\b(guest_project_ids|filter.{0,35}frontend|client[- ]side|array on)\b/i) ??
     firstBodyBlock;
   const defaultFlipBlock =
-    findBlockMatching(blocks, /\b(default to|flip existing|on monday|auto[- ]?downgrade|30 days)\b/i) ??
+    findBlockMatching(searchBlocks, /\b(default to|flip existing|on monday|auto[- ]?downgrade|30 days)\b/i) ??
     lastBodyBlock;
   const visibilityBlock =
-    findBlockMatching(blocks, /\b(visibility toggle|invite only|external guest|viewer|commenter)\b/i) ??
+    findBlockMatching(searchBlocks, /\b(visibility toggle|invite only|external guest|viewer|commenter)\b/i) ??
     firstBodyBlock;
   const auditBlock =
-    findBlockMatching(blocks, /\b(audit|security|deep[- ]?link|ProjectHeader|redirect)\b/i) ??
+    findBlockMatching(searchBlocks, /\b(audit|security|deep[- ]?link|ProjectHeader|redirect)\b/i) ??
     lastBodyBlock;
-  const voiceBlock = blocks.find((b) => (b.voiceBlobs?.length ?? 0) > 0);
+  const voiceBlock = searchBlocks.find((b) => (b.voiceBlobs?.length ?? 0) > 0);
 
   // ---------------------------------------------------------------------------
   // 1. Current State vs. Delta (`emit_system_delta`)
@@ -784,7 +786,7 @@ export function generateLocalToolCalls(
 
     // High-signal phrase anchors grounded in existing FE/BE context & risks
     addAnchor(
-      findBlockMatching(blocks, /\b(every internal project|sidebar|workspace)\b/i),
+      findBlockMatching(searchBlocks, /\b(every internal project|sidebar|workspace)\b/i),
       [/every internal project/i, /the sidebar/i],
       {
         kind: 'existing-fe',
@@ -832,7 +834,7 @@ export function generateLocalToolCalls(
     );
 
     addAnchor(
-      findBlockMatching(blocks, /\bInviteMemberModal\b/i),
+      findBlockMatching(searchBlocks, /\bInviteMemberModal\b/i),
       [/InviteMemberModal/i],
       {
         kind: 'delta',
@@ -888,7 +890,7 @@ export function generateLocalToolCalls(
       if (emittedPhrases.size >= 7) break;
       const escaped = sym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const re = new RegExp(escaped, 'i');
-      const matchedBlock = blocks.find((b) => re.test(b.text));
+      const matchedBlock = searchBlocks.find((b) => re.test(b.text));
       if (matchedBlock) {
         const ctxEntry =
           feContextItems.find((i) => i.name.includes(sym)) ??
